@@ -43,14 +43,14 @@ and Langfuse experiments on a 38-alarm golden set.
 
 Code for these is private (client work or products); live ones are linked.
 
-| | | |
-|:-:|---|---|
-| <img src="assets/icons/pulse.svg" width="20"> | **[Prevly](https://prevly.org)** | Machines that warn before they break: OPC UA / MQTT → Kafka → TimescaleDB → anomaly and remaining-life models. 0 writes to any machine, IEC 62443 SL-1. |
-| <img src="assets/icons/check.svg" width="20"> | **Recenzent** | AI reviewer for everything my systems make. Calibrated on my own grades: agreement 15.8 % → 99.1 %, false alarms 96 → 0. |
-| <img src="assets/icons/agent.svg" width="20"> | **Agent team** | 13+ Claude agents on schedules, autonomy levels A–C, anything risky waits in an approval hub. |
-| <img src="assets/icons/pin.svg" width="20"> | **[Mapa Zleceń](https://mapazlecen.pl)** | 561k public-tender records on a map: who won the contract nearby. |
-| <img src="assets/icons/robot.svg" width="20"> | **11-robot packaging line** | PLC + HMI for an automated packaging line in live production, +45 % cycle efficiency. |
-| <img src="assets/icons/shield.svg" width="20"> | **Catheter line, Hollister** | Allen-Bradley + Cognex / Keyence vision + Ignition lot traceability, modernised in a running FDA plant. |
+| | |
+|---|---|
+| <img src="assets/icons/pulse.svg" width="18" height="18" align="top">&nbsp;**[Prevly](https://prevly.org)** | Machines that warn before they break: OPC UA / MQTT → Kafka → TimescaleDB → anomaly and remaining-life models. 0 writes to any machine, IEC 62443 SL-1. |
+| <img src="assets/icons/check.svg" width="18" height="18" align="top">&nbsp;**Recenzent** | AI reviewer for everything my systems make. Calibrated on my own grades: agreement 15.8 % → 99.1 %, false alarms 96 → 0. |
+| <img src="assets/icons/agent.svg" width="18" height="18" align="top">&nbsp;**Agent team** | 13+ Claude agents on schedules, autonomy levels A–C, anything risky waits in an approval hub. |
+| <img src="assets/icons/pin.svg" width="18" height="18" align="top">&nbsp;**[Mapa Zleceń](https://mapazlecen.pl)** | 561k public-tender records on a map: who won the contract nearby. |
+| <img src="assets/icons/robot.svg" width="18" height="18" align="top">&nbsp;**11-robot packaging line** | PLC + HMI for an automated packaging line in live production, +45 % cycle efficiency. |
+| <img src="assets/icons/shield.svg" width="18" height="18" align="top">&nbsp;**Catheter line, Hollister** | Allen-Bradley + Cognex / Keyence vision + Ignition lot traceability, modernised in a running FDA plant. |
 
 <p>
 <a href="https://www.linkedin.com/in/marek-sroka"><img src="assets/icons/li.svg" width="18" align="top"> LinkedIn</a> &nbsp;·&nbsp;
