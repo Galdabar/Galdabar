@@ -3,6 +3,11 @@
   <img alt="Marek Sroka: automation engineer by trade, computer geek by heart" src="assets/header-light.svg" width="100%">
 </picture>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/numbers-dark.svg">
+  <img alt="10+ years in automation, 18k commits in the last year, 13+ AI agents in production, 99.1% reviewer agreement, 38-alarm golden set" src="assets/numbers-light.svg" width="100%">
+</picture>
+
 I spent 10+ years making PLCs, robots and vision systems work in live plants: IKEA Industry, Hollister (FDA / ISO 13485),
 Vetoquinol (GMP). Now I build the AI that sits on top of them: agents that do real work, guardrails that keep them
 read-only, and evals that prove it.
@@ -25,6 +30,11 @@ Docker · Cloudflare · Prometheus · Grafana · Loki
 
 </td></tr>
 </table>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
+  <img alt="Plant layers from the field bus to the AI agent: data flows up, writes are blocked at the IEC 62443 DMZ" src="assets/stack-light.svg" width="100%">
+</picture>
 
 ### <img src="assets/icons/bell.svg" width="20" height="20" align="top"> Open source
 
@@ -51,6 +61,13 @@ Code for these is private (client work or products); live ones are linked.
 | <img src="assets/icons/pin.svg" width="18" height="18" align="top">&nbsp;**[Mapa Zleceń](https://mapazlecen.pl)** | 561k public-tender records on a map: who won the contract nearby. |
 | <img src="assets/icons/robot.svg" width="18" height="18" align="top">&nbsp;**11-robot packaging line** | PLC + HMI for an automated packaging line in live production, +45 % cycle efficiency. |
 | <img src="assets/icons/shield.svg" width="18" height="18" align="top">&nbsp;**Catheter line, Hollister** | Allen-Bradley + Cognex / Keyence vision + Ignition lot traceability, modernised in a running FDA plant. |
+
+### Last 12 months
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
+  <img alt="Commit heatmap of the last 365 days across private repos" src="assets/activity-light.svg" width="100%">
+</picture>
 
 <p>
 <a href="https://www.linkedin.com/in/marek-sroka"><img src="assets/icons/li.svg" width="18" align="top"> LinkedIn</a> &nbsp;·&nbsp;
