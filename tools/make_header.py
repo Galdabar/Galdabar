@@ -73,9 +73,9 @@ def svg(t: dict, faces: str) -> str:
     parts += [
         f'<text x="64" y="92" class="k">{KICK}</text>',
         f'<text x="60" y="178" class="d">{NAME}</text>',
-        f'<rect x="64" y="196" width="0" height="4" rx="2" fill="{t["accent"]}">'
-        f'<animate attributeName="width" from="0" to="150" dur="1.2s" begin="0.2s" fill="freeze" '
-        f'calcMode="spline" keySplines=".2 .8 .2 1" keyTimes="0;1"/></rect>',
+        f'<rect x="64" y="196" width="150" height="4" rx="2" fill="{t["accent"]}">'
+        f'<animate attributeName="width" values="0;0;150" keyTimes="0;.143;1" dur="1.4s" fill="freeze" '
+        f'calcMode="spline" keySplines="0 0 1 1;.2 .8 .2 1"/></rect>',
         f'<text x="64" y="244" class="b">{LINES[0]}</text>',
         f'<text x="64" y="276" class="b">{LINES[1]}</text>',
     ]

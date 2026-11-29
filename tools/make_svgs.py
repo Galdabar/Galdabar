@@ -20,6 +20,16 @@ HEAT = {"light": ["#EFEFEC", "#FFD8A8", "#FFA94D", "#F76707", "#C2410C"],
         "dark": ["#21211F", "#4A2C12", "#8A4310", "#E8590C", "#FF9A52"]}
 
 
+def hold_in(attr: str, start, end, delay: float, dur: float, spline: bool = False) -> str:
+    """Animate attr from start to end after `delay`, beginning at t=0 so viewers without SMIL see the base value
+    (= end) and viewers with SMIL never see a flash of the end value first."""
+    T = delay + dur
+    k = f"0;{delay / T:.4f};1"
+    sp = ' calcMode="spline" keySplines="0 0 1 1;.2 .8 .2 1"' if spline else ""
+    return (f'<animate attributeName="{attr}" values="{start};{start};{end}" keyTimes="{k}" dur="{T:.3f}s" '
+            f'fill="freeze"{sp}/>')
+
+
 def fonts(fdir: Path, display: str, body: str, mono: str, wdth: int = 118, weight: int = 800) -> str:
     out = ""
     if display:
@@ -75,7 +85,7 @@ def stack_svg(t: dict, faces: str) -> str:
         dash = ' stroke-dasharray="6 4"' if dmz else ""
         p.append(f'<rect x="{x0}" y="{y}" width="{x1 - x0}" height="{bh}" rx="10" fill="{fill}" stroke="{stroke}"'
                  f' stroke-width="{1.6 if (dmz or ai) else 1.2}"{dash}>'
-                 f'<animate attributeName="opacity" from="0" to="1" dur="0.5s" begin="{0.15 * idx:.2f}s" fill="freeze"/></rect>')
+                 + hold_in("opacity", 0, 1, 0.15 * idx, 0.5) + '</rect>')
         p.append(f'<text x="{x0 + 18}" y="{y + 29}" class="{"k" if (dmz or ai) else "m"}" font-size="12" '
                  f'style="letter-spacing:1px">{lv}</text>')
         p.append(f'<text x="{x0 + 70}" y="{y + 29}" class="i" font-size="14.5" font-weight="500">{escape(name)}</text>')
@@ -83,10 +93,10 @@ def stack_svg(t: dict, faces: str) -> str:
     # packets flowing up from L0 to L4
     y_bot, y_top = ys["L0"] + bh / 2, ys["L4"] + bh / 2
     for j, px in enumerate((772, 794, 816)):
-        p.append(f'<circle r="5" fill="{t["accent"]}" opacity="0.9">'
-                 f'<animateMotion path="M{px} {y_bot} V{y_top}" dur="3.6s" begin="{j * 1.2:.1f}s" repeatCount="indefinite"/>'
+        p.append(f'<circle cx="0" cy="0" r="5" fill="{t["accent"]}" opacity="0.9">'
+                 f'<animateMotion path="M{px} {y_bot} V{y_top}" dur="3.6s" begin="-{j * 1.2:.1f}s" repeatCount="indefinite"/>'
                  f'<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="3.6s" '
-                 f'begin="{j * 1.2:.1f}s" repeatCount="indefinite"/></circle>')
+                 f'begin="-{j * 1.2:.1f}s" repeatCount="indefinite"/></circle>')
     # a write coming down from L4 is stopped at the DMZ
     wx, wy0, wy1 = 860, ys["L4"] + bh / 2, ys["DMZ"] + bh / 2
     p.append(f'<g><path d="M{wx} {wy0} V{wy1 - 10}" stroke="{t["muted"]}" stroke-width="2" stroke-dasharray="3 4">'
@@ -121,9 +131,8 @@ def activity_svg(t: dict, faces: str, act: dict, theme: str, title: str, sub: st
             continue
         c = act["days"].get(d.isoformat(), 0)
         lvl = 0 if c == 0 else 1 if c <= 10 else 2 if c <= 40 else 3 if c <= 100 else 4
-        p.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3" fill="{colors[lvl]}" opacity="0">'
-                 f'<animate attributeName="opacity" from="0" to="1" dur="0.35s" begin="{0.2 + col * 0.035:.2f}s" '
-                 f'fill="freeze"/></rect>')
+        p.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3" fill="{colors[lvl]}">'
+                 + hold_in("opacity", 0, 1, 0.2 + col * 0.035, 0.35) + '</rect>')
     # top repos
     repos = sorted(act["repos"].items(), key=lambda kv: -kv[1])[:5]
     bx, bw, by = 950, 190, 150
@@ -133,9 +142,8 @@ def activity_svg(t: dict, faces: str, act: dict, theme: str, title: str, sub: st
         y = by + i * 26
         w = max(6, bw * n / top)
         p.append(f'<text x="{bx}" y="{y + 11}" class="i" font-size="12.5">{escape(name)}</text>')
-        p.append(f'<rect x="{bx}" y="{y + 15}" width="0" height="5" rx="2.5" fill="{t["accent"]}">'
-                 f'<animate attributeName="width" from="0" to="{w:.0f}" dur="1.1s" begin="{0.4 + i * 0.12:.2f}s" '
-                 f'fill="freeze" calcMode="spline" keySplines=".2 .8 .2 1" keyTimes="0;1"/></rect>')
+        p.append(f'<rect x="{bx}" y="{y + 15}" width="{w:.0f}" height="5" rx="2.5" fill="{t["accent"]}">'
+                 + hold_in("width", 0, f"{w:.0f}", 0.4 + i * 0.12, 1.1, spline=True) + '</rect>')
         p.append(f'<text x="{bx + bw}" y="{y + 11}" class="m" font-size="11.5" text-anchor="end">{n:,}</text>')
     lx = gx
     p.append(f'<text x="{lx}" y="{gy + 7 * (cell + gap) + 22}" class="m" font-size="11">Less</text>')
@@ -166,15 +174,20 @@ def numbers_svg(t: dict, faces: str) -> str:
         if i:
             p.append(f'<line x1="{40 + i * tw}" y1="34" x2="{40 + i * tw}" y2="{H - 34}" stroke="{t["line"]}"/>')
         begin = 0.2 + i * 0.15
+        T = begin + dur + 0.05
         for f in range(frames + 1):
             val = final if f == frames else fmt.format(target * (1 - (1 - f / frames) ** 3))
-            t0 = begin + dur * f / frames
-            t1 = begin + dur * (f + 1) / frames
-            show = f'<set attributeName="opacity" to="1" begin="{t0:.3f}s"/>'
-            hide = "" if f == frames else f'<set attributeName="opacity" to="0" begin="{t1:.3f}s"/>'
-            color = f' style="fill:{t["accent"]}"' if f == frames else ""
-            p.append(f'<text x="{x}" y="88" class="d" font-size="48" letter-spacing="-1" opacity="0"{color}>'
-                     f'{escape(val)}{show}{hide}</text>')
+            t0, t1 = (begin + dur * f / frames) / T, (begin + dur * (f + 1) / frames) / T
+            if f == frames:
+                anim = (f'<animate attributeName="opacity" values="0;1" keyTimes="0;{t0:.4f}" calcMode="discrete" '
+                        f'dur="{T:.3f}s" fill="freeze"/>')
+                base, color = "1", f' style="fill:{t["accent"]}"'
+            else:
+                anim = (f'<animate attributeName="opacity" values="0;1;0" keyTimes="0;{t0:.4f};{min(t1, 1):.4f}" '
+                        f'calcMode="discrete" dur="{T:.3f}s" fill="freeze"/>')
+                base, color = "0", ""
+            p.append(f'<text x="{x}" y="88" class="d" font-size="48" letter-spacing="-1" opacity="{base}"{color}>'
+                     f'{escape(val)}{anim}</text>')
         for j, line in enumerate(label):
             p.append(f'<text x="{x + 2}" y="{116 + j * 19}" class="b" font-size="15">{escape(line)}</text>')
     p.append("</svg>")
