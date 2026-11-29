@@ -8,6 +8,10 @@
   <img alt="10+ years in automation, 18k commits in the last year, 13+ AI agents in production, 99.1% reviewer agreement, 38-alarm golden set" src="assets/numbers-light.svg" width="100%">
 </picture>
 
+<p align="center">
+<a href="https://claude.ai/artifact/6ZE3yydE6Yfkp5m5ThvvZh"><img src="assets/icons/cv.svg" width="18" align="top"> <b>Interactive CV</b></a> &nbsp;·&nbsp; EN / PL, skill map, a link tuned to each job
+</p>
+
 I spent 10+ years making PLCs, robots and vision systems work in live plants: IKEA Industry, Hollister (FDA / ISO 13485),
 Vetoquinol (GMP). Now I build the AI that sits on top of them: agents that do real work, guardrails that keep them
 read-only, and evals that prove it.
@@ -70,6 +74,7 @@ Code for these is private (client work or products); live ones are linked.
 </picture>
 
 <p>
+<a href="https://claude.ai/artifact/6ZE3yydE6Yfkp5m5ThvvZh"><img src="assets/icons/cv.svg" width="18" align="top"> Interactive CV</a> &nbsp;·&nbsp;
 <a href="https://www.linkedin.com/in/marek-sroka"><img src="assets/icons/li.svg" width="18" align="top"> LinkedIn</a> &nbsp;·&nbsp;
 <a href="https://prevly.org"><img src="assets/icons/pulse.svg" width="18" align="top"> Prevly</a> &nbsp;·&nbsp;
 <a href="https://themslab.com"><img src="assets/icons/lab.svg" width="18" align="top"> MS LAB</a> &nbsp;·&nbsp;
