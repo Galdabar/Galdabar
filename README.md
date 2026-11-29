@@ -43,7 +43,7 @@ and Langfuse experiments on a 38-alarm golden set.
 
 Code for these is private (client work or products); live ones are linked.
 
-| | |
+| Project | What it is |
 |---|---|
 | <img src="assets/icons/pulse.svg" width="18" height="18" align="top">&nbsp;**[Prevly](https://prevly.org)** | Machines that warn before they break: OPC UA / MQTT → Kafka → TimescaleDB → anomaly and remaining-life models. 0 writes to any machine, IEC 62443 SL-1. |
 | <img src="assets/icons/check.svg" width="18" height="18" align="top">&nbsp;**Recenzent** | AI reviewer for everything my systems make. Calibrated on my own grades: agreement 15.8 % → 99.1 %, false alarms 96 → 0. |
