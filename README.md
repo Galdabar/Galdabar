@@ -1,0 +1,60 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
+  <img alt="Marek Sroka: automation engineer by trade, computer geek by heart" src="assets/header-light.svg" width="100%">
+</picture>
+
+I spent 10+ years making PLCs, robots and vision systems work in live plants: IKEA Industry, Hollister (FDA / ISO 13485),
+Vetoquinol (GMP). Now I build the AI that sits on top of them: agents that do real work, guardrails that keep them
+read-only, and evals that prove it.
+
+<table>
+<tr><th align="left">Industry OT/IT &amp; AI</th><th align="left">AI engineering</th></tr>
+<tr valign="top"><td>
+
+Siemens TIA Portal · Allen-Bradley Studio 5000 · Ignition<br>
+PROFINET · EtherNet/IP · OPC UA · MQTT · IO-Link<br>
+IEC 62443 zones and conduits · IT/OT DMZ · read-only by design<br>
+Predictive maintenance · anomaly and RUL models · edge hardware sizing
+
+</td><td>
+
+LangGraph · Claude Agent SDK · MCP · multi-agent orchestration<br>
+Langfuse · golden sets · human-feedback calibration<br>
+Python · FastAPI · Celery · TypeScript · React<br>
+Docker · Cloudflare · Prometheus · Grafana · Loki
+
+</td></tr>
+</table>
+
+### <img src="assets/icons/bell.svg" width="20" height="20" align="top"> Open source
+
+**[alarm-triage-agent](https://github.com/Galdabar/alarm-triage-agent)**: a machine alarm goes in, a checked maintenance
+work order comes out. LangGraph with a retry loop and human approval, a deterministic guard the model cannot talk past,
+and Langfuse experiments on a 38-alarm golden set.
+
+| | prompt v1 | prompt v2 |
+|---|---:|---:|
+| Safety-critical alarms sent to a person | 94 % | **100 %** |
+| Model right on the first try (failure mode) | 0 % | **100 %** |
+| Retries per alarm | 0.97 | **0.03** |
+| Latency p50 | 11.2 s | **6.2 s** |
+
+### Selected work
+
+Code for these is private (client work or products); live ones are linked.
+
+| | | |
+|:-:|---|---|
+| <img src="assets/icons/pulse.svg" width="20"> | **[Prevly](https://prevly.org)** | Machines that warn before they break: OPC UA / MQTT → Kafka → TimescaleDB → anomaly and remaining-life models. 0 writes to any machine, IEC 62443 SL-1. |
+| <img src="assets/icons/check.svg" width="20"> | **Recenzent** | AI reviewer for everything my systems make. Calibrated on my own grades: agreement 15.8 % → 99.1 %, false alarms 96 → 0. |
+| <img src="assets/icons/agent.svg" width="20"> | **Agent team** | 13+ Claude agents on schedules, autonomy levels A–C, anything risky waits in an approval hub. |
+| <img src="assets/icons/pin.svg" width="20"> | **[Mapa Zleceń](https://mapazlecen.pl)** | 561k public-tender records on a map: who won the contract nearby. |
+| <img src="assets/icons/robot.svg" width="20"> | **11-robot packaging line** | PLC + HMI for an automated packaging line in live production, +45 % cycle efficiency. |
+| <img src="assets/icons/shield.svg" width="20"> | **Catheter line, Hollister** | Allen-Bradley + Cognex / Keyence vision + Ignition lot traceability, modernised in a running FDA plant. |
+
+<p>
+<a href="https://www.linkedin.com/in/marek-sroka"><img src="assets/icons/li.svg" width="18" align="top"> LinkedIn</a> &nbsp;·&nbsp;
+<a href="https://prevly.org"><img src="assets/icons/pulse.svg" width="18" align="top"> Prevly</a> &nbsp;·&nbsp;
+<a href="https://themslab.com"><img src="assets/icons/lab.svg" width="18" align="top"> MS LAB</a> &nbsp;·&nbsp;
+<a href="https://mapazlecen.pl"><img src="assets/icons/pin.svg" width="18" align="top"> mapazlecen.pl</a>
+</p>
