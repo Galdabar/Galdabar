@@ -241,9 +241,6 @@ def main() -> None:
         (OUT / f"stack-{theme}.svg").write_text(stack_svg(t, faces))
         (OUT / f"activity-{theme}.svg").write_text(activity_svg(t, faces, act, theme, title, sub))
         (OUT / f"numbers-{theme}.svg").write_text(numbers_svg(t, faces))
-    av_faces = fonts(fdir, "MS.", "", "", wdth=125, weight=900)
-    (OUT / "avatar-dark.svg").write_text(avatar_svg(THEMES["dark"], av_faces, "#0F0F0E", "#F3F1EC", "#FF8A3D", "#2A2825"))
-    (OUT / "avatar-light.svg").write_text(avatar_svg(THEMES["light"], av_faces, "#FFFFFF", "#151515", "#D9480F", "#E7E3DC"))
     for f in sorted(OUT.glob("*.svg")):
         print(f.name, f.stat().st_size // 1024, "KB")
 
