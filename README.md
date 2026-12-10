@@ -48,10 +48,10 @@ and Langfuse experiments on a 38-alarm golden set.
 
 | | prompt v1 | prompt v2 |
 |---|---:|---:|
-| Safety-critical alarms sent to a person | 94 % | **100 %** |
+| Safety-critical alarms sent to a person (guard in code) | 100 % | **100 %** |
 | Model right on the first try (failure mode) | 0 % | **100 %** |
-| Retries per alarm | 0.97 | **0.03** |
-| Latency p50 | 11.2 s | **6.2 s** |
+| Retries per alarm | 1.00 | **0.03** |
+| Latency p50 | 11.5 s | **6.4 s** |
 
 **[erp-invoice-agent](https://github.com/Galdabar/erp-invoice-agent)**: a supplier invoice goes in (PDF, e-mail or scan),
 a draft vendor bill in Odoo comes out. The model reads the document; a three-way match against the purchase order and
