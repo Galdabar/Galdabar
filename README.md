@@ -53,6 +53,18 @@ and Langfuse experiments on a 38-alarm golden set.
 | Retries per alarm | 0.97 | **0.03** |
 | Latency p50 | 11.2 s | **6.2 s** |
 
+**[erp-invoice-agent](https://github.com/Galdabar/erp-invoice-agent)**: a supplier invoice goes in (PDF, e-mail or scan),
+a draft vendor bill in Odoo comes out. The model reads the document; a three-way match against the purchase order and
+the goods receipt decides; a clerk approves on a small web page before anything is posted. Synthetic data, 93-document
+golden set with acceptance thresholds.
+
+| | agent | regex baseline |
+|---|---:|---:|
+| Problem invoices proposed as clean | **0 / 66** | 1 / 66 |
+| Decisions right (post / hold / reject) | **93 / 93** | 67 / 93 |
+| Header fields read right | **99.9 %** | 78.7 % |
+| Cost per document | $0.0007 | $0 |
+
 ### Selected work
 
 Code for these is private (client work or products); live ones are linked.
